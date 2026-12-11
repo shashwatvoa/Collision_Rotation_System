@@ -1,0 +1,26 @@
+# Visual Studio temporary files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build output
+Debug/
+Release/
+x64/
+x86/
+ipch/
+out/
+
+# Compiled files
+*.obj
+*.pdb
+*.ilk
+*.exe
+*.pch
+*.idb
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
