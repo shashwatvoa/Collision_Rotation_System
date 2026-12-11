@@ -169,8 +169,8 @@
     <ClCompile Include="stb.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\..\..\..\..\Downloads\imgui-master\imgui-master\backends\imgui_impl_opengl3.h" />
-    <ClInclude Include="..\..\..\..\..\Downloads\imgui-master\imgui-master\backends\imgui_impl_opengl3_loader.h" />
+    <ClInclude Include="imgui\imgui_impl_opengl3.h" />
+    <ClInclude Include="imgui\imgui_impl_opengl3_loader.h" />
     <ClInclude Include="Callback.h" />
     <ClInclude Include="Camara.h" />
     <ClInclude Include="Ground.h" />
