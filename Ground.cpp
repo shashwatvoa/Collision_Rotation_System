@@ -38,7 +38,7 @@ void createGround(std::vector<float>& vertices, std::vector<unsigned int>& indic
         3,4,6,
     };
 
-    texture = loadTexture("Textures/stone.png");
+    texture = loadTexture("Textures/Grid.png");
 
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
@@ -47,16 +47,10 @@ void createGround(std::vector<float>& vertices, std::vector<unsigned int>& indic
     glBindVertexArray(VAO);
 
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
-    glBufferData(GL_ARRAY_BUFFER,
-        vertices.size() * sizeof(float),
-        vertices.data(),
-        GL_STATIC_DRAW);
+    glBufferData(GL_ARRAY_BUFFER,vertices.size() * sizeof(float),vertices.data(),GL_STATIC_DRAW);
 
     glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER,
-        indices.size() * sizeof(unsigned int),
-        indices.data(),
-        GL_STATIC_DRAW);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER,indices.size() * sizeof(unsigned int),indices.data(),GL_STATIC_DRAW);
 
     // position
     glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 5 * sizeof(float), (void*)0);
@@ -88,13 +82,9 @@ static unsigned int loadTexture(const char* path)
     if (data)
     {
         if (channels == 4)
-            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA,
-                width, height, 0,
-                GL_RGBA, GL_UNSIGNED_BYTE, data);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA,width, height, 0,GL_RGBA, GL_UNSIGNED_BYTE, data);
         else
-            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB,
-                width, height, 0,
-                GL_RGB, GL_UNSIGNED_BYTE, data);
+            glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB,width, height, 0,GL_RGB, GL_UNSIGNED_BYTE, data);
 
         glGenerateMipmap(GL_TEXTURE_2D);
     }

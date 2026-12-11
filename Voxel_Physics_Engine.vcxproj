@@ -184,7 +184,6 @@
     <ClInclude Include="MarchingCubes.h" />
     <ClInclude Include="MarchingTables.h" />
     <ClInclude Include="Physics.h" />
-    <ClInclude Include="PlaneVSphere.h" />
     <ClInclude Include="shaderClass.h" />
     <ClInclude Include="Sphere.h" />
   </ItemGroup>
