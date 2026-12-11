@@ -46,6 +46,7 @@ unsigned int groundVAO;
 unsigned int groundVBO;
 unsigned int groundEBO;
 unsigned int groundTexture;
+unsigned int sphereTexture;
 
 //ImGui variables
 glm::vec3 spawnPos(0.0f);
@@ -116,6 +117,7 @@ int main()
 
     // OPENGL STATE
     glEnable(GL_DEPTH_TEST);
+    glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
     glDisable(GL_CULL_FACE);
     glCullFace(GL_BACK);
     glFrontFace(GL_CCW);
@@ -167,8 +169,6 @@ int main()
         glm::mat4 view = glm::lookAt(camaraPos, camaraPos + camaraFront, camaraUp);
         shader.setMat4("view", view);
 
-    //   glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-
         //Draw Cube
         accumulator += deltaTime;
 
@@ -182,18 +182,44 @@ int main()
 
         }
 
-        // Draw Sphere
-        glm::mat4 model = glm::mat4(1.0f);
-        shader.setMat4("model", model);
+        //DRAW GROUND
 
+        shader.use();
+
+        // Enable wireframe mode
+        glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
+
+        // Disable texture for ground
+        shader.setInt("useTexture", false);
+
+        // Set wireframe color (Cyan)
+        shader.setVec3("wireframeColor",glm::vec3(0.0f, 0.8f, 1.0f));
+
+        // Draw ground
+        renderGround(shader,groundVAO,groundTexture,groundIndices.size());
+
+        // Restore solid rendering
+        glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
+
+
+        //DRAW SPHERES
+
+        shader.use();
+
+        // Enable texture
+        shader.setInt("useTexture", true);
+        shader.setInt("texture1", 0);
+
+        // Bind stone texture
+        glActiveTexture(GL_TEXTURE0);
+        glBindTexture(GL_TEXTURE_2D, groundTexture);
 
         for (auto& sphere : spheres) {
             renderSphere(shader, sphereVAO, sphereIndices, sphere);
         }
 
-        //Draw Plane
-        renderGround(shader, groundVAO, groundTexture, groundIndices.size());
-        
+
+
         //UI mode
         if (glfwGetKey(window, GLFW_KEY_TAB) == GLFW_PRESS  && !tabPressed) {
             
