@@ -10,17 +10,17 @@ A real-time 3D physics and visualization project built with **C++**, **OpenGL**,
 
 ### Simulation
 <p align="center">
-  <img src="Project_images/Img%201.png" width="800" alt="Simulation">
+  <img src="Project_images/Img%201.png" width="300" alt="Simulation">
 </p>
 
 ### Sphere Manager
 <p align="center">
-  <img src="Project_images/Img%202.png" width="700" alt="Sphere Manager">
+  <img src="Project_images/Img%202.png" width="300" alt="Sphere Manager">
 </p>
 
 ### Sphere Inspector
 <p align="center">
-  <img src="Project_images/Img%203.png" width="700" alt="Sphere Inspector">
+  <img src="Project_images/Img%203.png" width="300" alt="Sphere Inspector">
 </p>
 
 ## Features
