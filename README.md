@@ -15,7 +15,7 @@ A real-time 3D physics and visualization project built with **C++**, **OpenGL**,
 
 ### Sphere Manager
 <p align="center">
-  <img src="Project_images/Img%202.png" width="300" alt="Sphere Manager">
+  <img src="Project_images/Img%204.png" width="300" alt="Sphere Manager">
 </p>
 
 ### Sphere Inspector
