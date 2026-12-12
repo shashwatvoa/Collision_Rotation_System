@@ -83,12 +83,8 @@ The project file is configured to look for headers under `Libraries/include`, li
 2. Open `Physics_Engine.sln` in Visual Studio 2022.
 3. Select **Debug** or **Release** and **x64** from the configuration toolbar.
 4. Check that the dependencies are available in the `Libraries` directory and that the GLFW library matches the selected architecture.
-5. Build the solution using **Build > Build Solution** (or `Ctrl+Shift+B`).
-6. Run the application using **Debug > Start Without Debugging** (or `Ctrl+F5`).
-
-Run the application with its expected working directory set to the project directory so the shader and texture paths can be resolved.
-
-> The repository configuration was inspected to prepare these instructions, but this README change has not been compiled or runtime-tested. Dependency availability and local Visual Studio settings may require adjustment.
+5. Build the solution using **Build > Build Solution**.
+6. Run the application using **Debug > Start Without Debugging**.
 
 ## Using the application
 
