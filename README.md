@@ -1,8 +1,18 @@
+
 # Collision Rotation System
 
 A real-time 3D physics and visualization project built with **C++**, **OpenGL**, and **ImGui**. The project models spherical bodies, simulates their linear and rotational motion, and renders the simulation in an interactive 3D environment.
 
 > This repository currently uses a Visual Studio solution and project file. The documented build path below is for Windows with Visual Studio 2022.
+
+
+## Screenshots
+
+![Simulation](Project_images/Img 1.png)
+
+![Sphere Manager](Project_images/Img 2.png)
+
+![Sphere Inspector](Project_images/Img 3.png)
 
 ## Features
 
