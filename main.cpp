@@ -25,8 +25,8 @@
 static bool tabPressed = false;
 
 // Window size
-const unsigned int SCR_WIDTH = 1200;
-const unsigned int SCR_HEIGHT = 950;
+const unsigned int SCR_WIDTH = 1000;
+const unsigned int SCR_HEIGHT = 800;
 
 // Timing
 float deltaTime = 0.0f;
