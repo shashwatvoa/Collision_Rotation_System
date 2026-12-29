@@ -1,3 +1,4 @@
+Currently under development
 # Perlin Noise, Marching Cubes, and Terrain Collision
 
 This document covers secondary geometry and physics code. It is not part of the active sphere simulation loop in `main.cpp`.
