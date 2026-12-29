@@ -1,161 +1,130 @@
-
 # Collision Rotation System
 
-A real-time 3D physics and visualization project built with **C++**, **OpenGL**, and **ImGui**. The project models spherical bodies, simulates their linear and rotational motion, and renders the simulation in an interactive 3D environment.
+A real-time 3D rigid-body simulation and graphics project written in **C++** using **OpenGL 3.3**, **GLFW**, **GLAD**, **GLM**, and **Dear ImGui**.
 
-> This repository currently uses a Visual Studio solution and project file. The documented build path below is for Windows with Visual Studio 2022.
+The current executable focuses on spherical rigid bodies: it integrates linear and angular motion, resolves sphere-to-sphere and sphere-to-boundary contacts, and visualizes the simulation in an interactive 3D window. The repository also contains separate Perlin-noise/Marching-Cubes terrain code and an unfinished collection of box-collision/contact-manifold headers. Those components are documented separately because they are not currently wired into the main application.
 
+> **Build target:** Windows with Visual Studio 2022. The checked-in project uses MSBuild (`Voxel_Physics_Engine.vcxproj`) and expects the dependency layout described below.
 
 ## Screenshots
+<p align="center"><img src="Project_images/Img%201.png" width="420" alt="Physics simulation view"></p>
+<p align="center"><img src="Project_images/Img%204.png" width="420" alt="Sphere manager interface"></p>
+<p align="center"><img src="Project_images/Img%203.png" width="420" alt="Live sphere inspector"></p>
 
-### Simulation
-<p align="center">
-  <img src="Project_images/Img%201.png" width="300" alt="Simulation">
-</p>
+## Implemented features
+
+- Multiple spherical bodies, including bodies created at runtime through ImGui.
+- Initial position, linear velocity, radius, mass, quaternion orientation, and angular velocity.
+- Fixed-step physics updates at 60 Hz, driven by a frame-time accumulator.
+- Gravity, floor and four side-wall contacts, restitution, friction impulses, and angular response.
+- Sphere-to-sphere overlap detection, positional correction, normal impulses, and friction impulses.
+- Quaternion-based orientation integration and angular damping.
+- A sleep timer for low-motion spheres.
+- Textured sphere rendering, a wireframe enclosure, free-camera controls, and live ImGui inspectors.
+
+## Technology
+
+| Component | Role |
+|---|---|
+| C++ | Simulation and application code |
+| OpenGL 3.3 Core | Rendering |
+| GLFW | Window and input |
+| GLAD | OpenGL function loading |
+| GLM | Vector, matrix, and quaternion mathematics |
+| Dear ImGui | Runtime controls and inspectors |
+| stb_image | Grid texture loading |
+| Visual Studio 2022 / MSVC v143 | Windows build system |
+
+## Build and run
+
+See [docs/BUILD.md](docs/BUILD.md) for dependency and Visual Studio setup.
+
+```bash
+git clone https://github.com/shashwatvoa/Collision_Rotation_System.git
+cd Collision_Rotation_System
+```
+
+Open `Physics_Engine.sln` in Visual Studio 2022, select **Debug** or **Release** and **x64**, verify the GLFW library is present for that architecture, build the solution, and run it. The application loads `default.vert`, `default.frag`, and `Textures/Grid.png` through relative paths. Use the repository root as the debugger working directory.
+
+## Using the simulation
+
+### Create Sphere
+Enter position, linear velocity, radius, mass, quaternion orientation (W, X, Y, Z), and angular velocity (radians/second), then choose **Spawn Sphere**. Non-positive radius and mass values are replaced by a small positive value. The quaternion is normalized; a near-zero quaternion falls back to identity.
 
 ### Sphere Manager
-<p align="center">
-  <img src="Project_images/Img%204.png" width="300" alt="Sphere Manager">
-</p>
+The manager lists sphere IDs and positions. **Inspect** opens a live inspector for a body. The manager also provides **Close All Inspectors**, **Clear All Spheres**, and **Pause Simulation / Resume Simulation**. The inspector shows position, velocity, speed, orientation, angular velocity, mass, radius, inertia, inverse inertia, sleeping state, and sleep timer.
 
-### Sphere Inspector
-<p align="center">
-  <img src="Project_images/Img%203.png" width="300" alt="Sphere Inspector">
-</p>
-
-## Features
-
-### Sphere simulation
-- Create multiple spheres at runtime through the ImGui interface.
-- Configure initial position, linear velocity, radius, and mass.
-- Set the initial orientation with a quaternion.
-- Set angular velocity in radians per second.
-- Advance sphere physics using a fixed simulation timestep.
-
-### Collision and rotational physics
-The sphere physics interface in `Sphere.h` exposes:
-- Sphere-to-sphere collision detection.
-- Collision handling and velocity resolution.
-- Rotational integration using orientation quaternions.
-- Mass, radius, inertia, and inverse inertia properties.
-- Sleeping state and sleep timer fields.
-
-### Interactive visualization
-- 3D rendering of spheres and the ground.
-- Camera movement and zoom controls.
-- Dear ImGui panels for creating and managing spheres.
-- A separate live inspector for each sphere, showing its physical state.
-- Simulation pause and resume controls.
-
-### Additional project components
-The repository also contains Perlin noise and Marching Cubes source files. These are part of the wider graphics/physics codebase; the main application currently initializes the sphere simulation and ground rendering.
-
-## Technology stack
-
-- **C++**
-- **OpenGL 3.3**
-- **GLFW** for window and input management
-- **GLAD** for OpenGL function loading
-- **GLM** for vector, matrix, and quaternion mathematics
-- **Dear ImGui** for the simulation interface
-- **stb_image** for image loading
-- **Visual Studio 2022** project/solution files
-
-## Repository structure
-
-| Path | Purpose |
-|---|---|
-| `main.cpp` | Application entry point, render loop, sphere creation and ImGui interface |
-| `Sphere.h / Sphere.cpp` | Sphere state, rendering, collision and rotational physics declarations/implementation |
-| `Ground.h / Ground.cpp` | Ground geometry and rendering |
-| `Camara.h / Camara.cpp` | Camera state and input handling |
-| `Callback.h / Callback.cpp` | GLFW callbacks |
-| `shaderClass.h` | Shader helper |
-| `default.vert / default.frag` | GLSL shaders |
-| `Perlin.h / Perlin.cpp` | Perlin noise utilities |
-| `MarchingCubes.h / MarchingCubes.cpp` | Marching Cubes implementation |
-| `MarchingTables.h` | Marching Cubes lookup tables |
-| `imgui/` | Dear ImGui sources and GLFW/OpenGL backends |
-| `Libraries/` | Third-party headers and libraries used by the Visual Studio project |
-| `Textures/` | Texture assets |
-| `Physics_Engine.sln` | Visual Studio solution |
-| `Voxel_Physics_Engine.vcxproj` | Visual Studio C++ project |
-
-## Requirements
-
-- Windows 10 or later.
-- Visual Studio 2022 with the **Desktop development with C++** workload.
-- A graphics driver that supports OpenGL 3.3 or newer.
-- The dependency files and library layout expected by the checked-in Visual Studio project.
-
-The project file is configured to look for headers under `Libraries/include`, libraries under `Libraries/lib`, and ImGui headers under `imgui`. It links against `glfw3.lib` and the Windows OpenGL library (`opengl32.lib`). Make sure the expected GLFW library and other dependency files are present for your selected platform/configuration.
-
-## Build and run (Visual Studio)
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://bitbucket.org/shashwatvoa/collision_rotation_system.git
-   cd collision_rotation_system
-   ```
-
-2. Open `Physics_Engine.sln` in Visual Studio 2022.
-3. Select **Debug** or **Release** and **x64** from the configuration toolbar.
-4. Check that the dependencies are available in the `Libraries` directory and that the GLFW library matches the selected architecture.
-5. Build the solution using **Build > Build Solution**.
-6. Run the application using **Debug > Start Without Debugging**.
-
-## Using the application
-
-1. Launch the application.
-2. Use the **Create Sphere** panel to enter the sphere's initial conditions:
-   - Position (X, Y, Z)
-   - Linear velocity (X, Y, Z)
-   - Radius and mass
-   - Orientation quaternion (W, X, Y, Z)
-   - Angular velocity (rad/s)
-3. Select **Spawn Sphere** to add it to the simulation.
-4. Open **Sphere Manager** and select **Inspect** next to a sphere to open its live inspector.
-5. Use the inspector to view position, velocity, speed, orientation, angular velocity, mass, radius, inertia, inverse inertia, and sleep state.
-6. Use **Pause Simulation** / **Resume Simulation** to control the physics update.
+The **Show Velocity** and **Show Normals** checkboxes currently only change UI state; they are not connected to a drawing routine.
 
 ### Controls
 
-- **TAB**: Toggle between camera interaction mode and UI interaction mode.
-- **Mouse**: Look around when camera mode is active.
-- **Mouse scroll**: Adjust camera field of view/zoom.
-- **Sphere Manager**: Open individual inspectors, close inspectors, pause/resume, or clear all spheres.
+| Input | Action |
+|---|---|
+| Tab | Toggle camera mode and UI interaction mode |
+| Mouse movement | Look around in camera mode |
+| W / A / S / D | Move camera |
+| Mouse wheel | Change field of view |
+| Esc | Close application |
 
-Camera movement keys are handled in `Camara.cpp` / `processInput()`; consult that function for the exact key mapping in your current version.
+Camera translation currently uses a constant per-frame increment rather than frame delta time.
 
-## Physics notes
+## Repository structure
 
-The sphere state stores:
-- Position and linear velocity as 3D vectors.
-- Orientation as a quaternion.
-- Angular velocity as a 3D vector measured in radians per second.
-- Mass and radius.
-- Inertia and inverse inertia.
-- Sleeping state and sleep timer.
+| File or directory | Responsibility |
+|---|---|
+| `main.cpp` | Entry point, initialization, render loop, initial bodies, runtime creation, ImGui |
+| `Sphere.h/.cpp` | Active sphere state, mesh generation, rendering, integration and collision response |
+| `Ground.h/.cpp` | Ground/enclosure mesh, grid texture loading and rendering |
+| `Camara.h/.cpp` | Free camera, mouse look, keyboard movement and zoom |
+| `Callback.h/.cpp` | GLFW framebuffer resize callback |
+| `shaderClass.h` | Shader loading, compilation/linking and uniform helpers |
+| `default.vert`, `default.frag` | GLSL shaders |
+| `Perlin.h/.cpp` | Seeded Perlin-noise utility |
+| `MarchingCubes.h/.cpp`, `MarchingTables.h` | Scalar-field isosurface triangulation |
+| `Physics.h/.cpp` | Separate sphere-versus-triangle terrain collision prototype |
+| `Mainfold.h/.cpp` | Contact-manifold prototype for a separate box/rigid-body system |
+| `Libraries/` | Vendored GLFW, GLAD, GLM and stb headers/libraries |
+| `imgui/` | Dear ImGui core and GLFW/OpenGL3 backends |
+| `Textures/` | Grid texture |
+| `Project_images/` | Screenshots |
+| `Physics_Engine.sln` | Visual Studio solution |
+| `Voxel_Physics_Engine.vcxproj` | MSBuild project configuration |
 
-The declared gravity vector in `Sphere.h` is `(0, -9.81, 0)`. Physics updates are driven by a fixed timestep in the main loop. Refer to `Sphere.cpp` for the implementation details of collision detection, collision response, inertia calculation, and rotational integration.
+Legacy filenames such as `Camara`, `Mainfold`, and `Voxel_Physics_Engine` are retained here to match the source tree.
 
-## Current scope and limitations
+## Physics overview
 
-- The primary runtime workflow is sphere simulation and visualization.
-- The solution and dependency configuration are Windows/Visual Studio oriented.
-- This README describes the interfaces and source layout currently visible in the repository; it does not claim that every declared algorithm or UI toggle is complete or validated.
-- The project has not yet been documented as a portable CMake build.
+The active `SphereState` stores position and linear velocity, a quaternion orientation, angular velocity, mass, radius, scalar inertia and inverse inertia, and sleeping state. Gravity is `(0, -9.81, 0)`. The code initializes solid-sphere inertia with `I = (2/5) m r^2`.
+
+See [docs/PHYSICS.md](docs/PHYSICS.md) for the integration order, collision response and solver notes.
+
+## Additional geometry code
+
+Perlin noise and Marching Cubes form a separate terrain/geometry subsystem. The main application does not currently construct or render this terrain. The separate `Physics.cpp` contains sphere/triangle collision code, but it is not listed as a compilation unit in the current Visual Studio project.
+
+See [docs/TERRAIN.md](docs/TERRAIN.md).
+
+## Known limitations
+
+- Sphere-pair detection is a pairwise O(n²) pass with no broad phase.
+- The sphere mesh is created at radius 1 and the current render transform does not scale it by each body's physical radius.
+- The viewport changes on resize, but the projection aspect ratio uses fixed startup dimensions.
+- The Show Velocity and Show Normals toggles are not connected to debug drawing.
+- The terrain source files and box manifold prototype are not integrated into the current project target.
+- Some declarations in `Sphere.h` are legacy names and do not match the active implementation names.
+- No license file was found in the inspected repository tree.
+
+See [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+
+## Documentation
+
+- [Architecture and runtime flow](docs/ARCHITECTURE.md)
+- [Physics and collision response](docs/PHYSICS.md)
+- [Rendering, camera and interface](docs/RENDERING_AND_UI.md)
+- [Perlin noise and Marching Cubes](docs/TERRAIN.md)
+- [Build and dependencies](docs/BUILD.md)
+- [Known limitations and roadmap](docs/KNOWN_LIMITATIONS.md)
 
 ## Contributing
 
-Contributions and bug reports are welcome.
-
-1. Create a feature or bug-fix branch.
-2. Keep changes focused and include a clear commit message.
-3. Build and test locally before opening a pull request.
-4. Describe the change, testing performed, and any known limitations in the pull request.
-
-## License
-
-No license file was identified in the repository when this README was prepared. Unless a license is added, the repository should be treated as having no explicit open-source license.
+Create a focused branch, keep changes scoped, build and test locally, and describe validation plus known limitations in the pull request. For physics changes, include reproducible initial conditions and expected outcomes.
